@@ -1,0 +1,11 @@
+{
+ "about": "What of open-field junop1 is built with, and nothing else of it: its tools, its linker scripts, the base's card header and its profile of OS 1.7.3, at this commit of open-field's main. build.py takes them from a checkout's history.",
+ "repository": "https://github.com/LaP0573/open-field",
+ "commit": "25caaab406da7d3ea96a781cd769f8badddcbb86",
+ "headers": [
+  "module/build_r6e_card.h"
+ ],
+ "profiles": [
+  "profiles/op1f-1.7.3.json"
+ ]
+}

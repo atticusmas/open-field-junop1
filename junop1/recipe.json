@@ -1,0 +1,200 @@
+{
+  "about": "junop1: a Juno synth engine fitted to measurements of a JU-06A (its JUNO-106 and JUNO-60 sides): one DCO (saw, pulse with MAN/LFO/ENV width, sub, noise), the 106's HPF, a 24 dB low-pass, one ADSR for filter and VCA, a delayed LFO, the 128 JU-06A patches by PATCH; a slider-bank page through level 10. No chorus (JUNEAUX on T3). It changes no place of the firmware and needs the base.",
+  "name": "junop1",
+  "version": 6,
+  "interface": 1,
+  "build": "build_junop1",
+  "sources": [
+    "junop1/junop1.cpp",
+    "junop1/junop1_frames.s",
+    "junop1/junop1_card.s",
+    "junop1/junop1_pictures.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [
+    {
+      "name": "junop1.svg",
+      "file": "junop1/junop1.svg.make"
+    }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "junop1_frame",
+    "pick": null,
+    "pictures": true,
+    "input": "junop1_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "junop1",
+        "stereo": false,
+        "cycles": 40000,
+        "voice_bytes": 0,
+        "voice_align": 4,
+        "render": "junop1_render",
+        "reset": null,
+        "shown": "junop1_shown",
+        "params": [
+          {
+            "name": "pwm",
+            "low": 0,
+            "high": 255,
+            "start": 101
+          },
+          {
+            "name": "env",
+            "low": -255,
+            "high": 255,
+            "start": 49
+          },
+          {
+            "name": "cut",
+            "low": 0,
+            "high": 255,
+            "start": 133
+          },
+          {
+            "name": "res",
+            "low": 0,
+            "high": 255,
+            "start": 24
+          },
+          {
+            "name": "sub",
+            "low": 0,
+            "high": 255,
+            "start": 18
+          },
+          {
+            "name": "hpf",
+            "low": 0,
+            "high": 255,
+            "start": 45
+          },
+          {
+            "name": "rate",
+            "low": 0,
+            "high": 255,
+            "start": 122
+          },
+          {
+            "name": "patch",
+            "low": 0,
+            "high": 127,
+            "start": 68
+          }
+        ],
+        "sounds": [
+          {
+            "name": "moving strings",
+            "file": "sounds/moving-strings.json"
+          },
+          {
+            "name": "pwm stringer",
+            "file": "sounds/pwm-stringer.json"
+          },
+          {
+            "name": "choir",
+            "file": "sounds/choir.json"
+          },
+          {
+            "name": "brass",
+            "file": "sounds/brass.json"
+          },
+          {
+            "name": "brass swell",
+            "file": "sounds/brass-swell.json"
+          },
+          {
+            "name": "strings",
+            "file": "sounds/strings.json"
+          },
+          {
+            "name": "brass pad",
+            "file": "sounds/brass-pad.json"
+          },
+          {
+            "name": "sine pad",
+            "file": "sounds/sine-pad.json"
+          },
+          {
+            "name": "cloud sines",
+            "file": "sounds/cloud-sines.json"
+          },
+          {
+            "name": "mellow wurly",
+            "file": "sounds/mellow-wurly.json"
+          },
+          {
+            "name": "electric piano 2",
+            "file": "sounds/electric-piano-2.json"
+          },
+          {
+            "name": "flute",
+            "file": "sounds/flute.json"
+          },
+          {
+            "name": "juno reso bs",
+            "file": "sounds/juno-reso-bs.json"
+          },
+          {
+            "name": "junoa bass",
+            "file": "sounds/junoa-bass.json"
+          },
+          {
+            "name": "1982 strings 2",
+            "file": "sounds/1982-strings-2.json"
+          },
+          {
+            "name": "1982 strings 3",
+            "file": "sounds/1982-strings-3.json"
+          },
+          {
+            "name": "1982 organ 1",
+            "file": "sounds/1982-organ-1.json"
+          },
+          {
+            "name": "1982 piano 1",
+            "file": "sounds/1982-piano-1.json"
+          },
+          {
+            "name": "1982 mellow piano",
+            "file": "sounds/1982-mellow-piano.json"
+          },
+          {
+            "name": "1982 flute",
+            "file": "sounds/1982-flute.json"
+          },
+          {
+            "name": "1982 pwm chorus",
+            "file": "sounds/1982-pwm-chorus.json"
+          },
+          {
+            "name": "1982 space 1",
+            "file": "sounds/1982-space-1.json"
+          }
+        ]
+      },
+      {
+        "kind": "keeps",
+        "name": "junop1",
+        "changed": "junop1_changed",
+        "keys": [
+          {
+            "name": "junop1",
+            "files": [
+              "synth"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
