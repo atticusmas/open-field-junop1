@@ -406,6 +406,10 @@ static void render(Voice* v, u32 voice, const int* p, int model, const Lfo* shar
     // pass 1b: to 44,100; then the sub and the noise there (half the work); pass 2: the low-pass; pass 3: the VCA,
     // the HPF section, the output held back to 88,200
     decimate(v, out, half);
+    // junop1 7: on the 60, at the top of the resonance (PRM 226 and up, where the filter self-oscillates), a note starts
+    // the ring with a strong kick at the filter's input, as the JU-06A's free-running oscillation is there from the
+    // start; 1,024 at 88,200 decayed in the integer stages at low cutoffs before it could grow (Synth Drum silent)
+    if (m60 && (events & (u32)BEGINS) && p[P_RESONANCE] >= 226) half[0] += 8192;
     if (sub_c) {                                          // the sub's step at 44,100: two of the DCO's
         const u32 st2 = st >= 0x80000000u ? 0xffffffffu : st << 1;
         sub_pass(&io, st2, blep_for(st2), sub_at, sub_c, half);

@@ -19,8 +19,8 @@ python -I build.py --open-field ../open-field
 It builds into `out/` (the folder must be new or empty; name another with `--out`), and prints:
 
 ```
-the same  junop1.pack    83737 bytes  4307084f61947d3bce580e94fb3d642364f7488c7439fb208e81733200cca671
-room: 67880 bytes of pack room (body 61080 + lists 6800)
+the same  junop1.pack    83717 bytes  f233609c6c41bd56d86175289d574de7b6e134bd2d1b76dbaaf93b74d4beb61b
+room: 67860 bytes of pack room (body 61060 + lists 6800)
 ```
 
 `the same` means the file came out byte for byte as `built.json` keeps it, and as `junop1.pack` at the top of this repository is. It answers 0 then, 1 when the file differs, and 2 when it could not build. The full log of each step is `out/build.log`. After a change to the sources, `--update` writes `built.json` and `junop1.pack` anew.

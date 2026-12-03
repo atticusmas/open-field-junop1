@@ -1,7 +1,7 @@
 {
   "about": "junop1: a Juno synth engine fitted to measurements of a JU-06A (its JUNO-106 and JUNO-60 sides): one DCO (saw, pulse with MAN/LFO/ENV width, sub, noise), the 106's HPF, a 24 dB low-pass, one ADSR for filter and VCA, a delayed LFO, the 128 JU-06A patches by PATCH; a slider-bank page through level 10. No chorus (JUNEAUX on T3). It changes no place of the firmware and needs the base.",
   "name": "junop1",
-  "version": 6,
+  "version": 7,
   "interface": 1,
   "build": "build_junop1",
   "sources": [

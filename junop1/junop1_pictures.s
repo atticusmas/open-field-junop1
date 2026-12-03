@@ -9,7 +9,7 @@
 .global op1f_art_junop1
 .type op1f_art_junop1, STT_OBJECT
 op1f_art_junop1:
-    .long 0x31545241, 1, 15761, 6
+    .long 0x31545241, 1, 15761, 7
     .ascii "junop1"
     .fill 10, 1, 0
 .global op1f_art_junop1_path

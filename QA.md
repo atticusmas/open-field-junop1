@@ -1,14 +1,29 @@
 # What was tested, and how
 
-junop1 6 (`junop1.pack`, sha256 `4307084f61947d3bce580e94fb3d642364f7488c7439fb208e81733200cca671`). The emulator is the author's [op1emu](https://github.com/atticusmas/op1emu), which runs the unit's own firmware (OS 1.7.3); the unit's files are the author's own and are not here.
+junop1 7 (`junop1.pack`, sha256 `f233609c6c41bd56d86175289d574de7b6e134bd2d1b76dbaaf93b74d4beb61b`). 7 changes only the JUNO-60 side at full resonance (PRM 226 and up): there its filter now self-oscillates as the JU-06A's does. Every other patch plays bit for bit as in 6, whose tests below still hold for them. The emulator is the author's [op1emu](https://github.com/atticusmas/op1emu), which runs the unit's own firmware (OS 1.7.3); the unit's files are the author's own and are not here.
 
 ## On a computer
 
 - `tests/run_tests.sh`: the voice (`junop1/junop1_dsp.h`, the code the pack runs) under the address and undefined-behaviour sanitizers: 40 patches (both sides, every switch), six voices a chord, 240 blocks each, one checksum a patch held to `tests/checksums.txt`; the gate test (a stolen voice, a note shorter than a block). Earlier, the same voice under the sanitizers on all 128 patches with a six-note chord over two octaves: clean.
-- **Bit for bit against the unit's compiler.** The same 40 patches built with the unit's compiler and flags (the low-pass pass in its hand-written assembly) and run in a Blackfin simulator give the same 40 checksums as the computer. Its cost there: 17.7 k cycles a render on average, 24.2 k at most (40,000 declared).
+- **Bit for bit against the unit's compiler.** The same 40 patches built with the unit's compiler and flags (the low-pass pass in its hand-written assembly) and run in a Blackfin simulator give the same 40 checksums as the computer (7: checked again; two sums changed from 6, 60 8-4 and 8-8, the self-oscillating ones). Its cost there: 17.7 k cycles a render on average, 24.2 k at most (40,000 declared).
 - **Against the JU-06A.** The pack's own output (from the emulator) of the JU-06A's phrases, held note and chord, against recordings of the same patches on the JU-06A, through a Juno chorus on both: spectral distance on a held note 1.5 to 4.2 dB (106 side: brass 1.7, PWM stringer 2.6, strings 3.4, choir 4.2; 60 side: 1982 PWM Chorus 1.5, Mellow Piano 1.8, Strings 2 2.7, Piano 1 3.5), levels within about 2 dB (3 dB on 1982 Synth Harp), attacks within 0.01 s. 80s JU Lead is not matched (README, Known gaps).
 
 ## In the emulator
+
+**The soak of 7** (2026-12-02): three 10-minute parts on the unit's timing, each from the disk the part before left (a restart), seeded input (seed 5207), the author's set of 31 files on base 53, the same gestures as 6's soak below.
+
+| Part | Unit time | junop1 renders | Most | Average | Over 40,000 | Exceptions, asserts | Fallbacks | Late blocks | OS heap first / last / least KiB |
+| --- | --: | --: | --: | --: | --: | --- | --- | --: | --- |
+| 1 | 625 s | 288,954 | 36,610 | 19,910 | 0 | 0 | 0 | 0 | 8,001 / 7,822 / 7,573 |
+| 2 | 625 s | 369,494 | 37,833 | 17,368 | 0 | 0 | 0 | 0 | 7,998 / 7,757 / 7,701 |
+| 3 | 623 s | 242,440 | 38,549 | 19,072 | 0 | 0 | 0 | 0 | 7,997 / 7,756 / 7,689 |
+
+- The timing check (the unit's predicted rate of renders over the declaration): passed every part.
+- The sound check (jumps, buzz, tails under +40 dB of compression, polarity flips, silence): jumps, buzz, tails and silence clean in every part (the worst tail floor after +40 dB: -53.3 dBFS, limit -52; 0 silent notes of 1,641). Parts 2 and 3 failed the flips check: 4 and 5 polarity flips, every one of them while the sampler sound on synth 6 was playing, none on junop1.
+- The tails check was corrected on the way, with a test for each case: a tail now ends at a knob turn or a sound key (the tail after it is another sound: a PATCH turn or a switch to another synth sound had been read as grit), and its windows start after an instant cut (junop1's GATE amp mode cuts at once, as the JU-06A's does, measured: a click, not a floor). Grit before or after such a point still fails.
+- **The JUNO-60 side's self-oscillation** (7's change): in the emulator, 60 8-8 1982 Synth Drum and 60 8-6 1982 Space 3 ring from a note's start, as the JU-06A's do; on the computer (bit for bit with the simulator) all five patches at full resonance (60 4-8, 8-4, 8-5, 8-6, 8-8) ring.
+
+### Earlier: junop1 6
 
 All runs with the author's set of packs (38 files on base 53 for the runs below, 31 to 34 files on base 50 for the earlier ones), on the unit's timing (`--timing unit`), with the sound captured and checked by an automatic sound check (hard jumps and block-edge steps, buzz at the audio block's rate, grit in the tails under +40 dB of compression, polarity flips, silence where notes were played).
 
@@ -30,6 +45,8 @@ All runs with the author's set of packs (38 files on base 53 for the runs below,
 - A sound saved with junop1 carries the member `junop1` (37 values) and `op1f_engine: junop1`; the slot plays junop1 again after each restart.
 
 ## On a unit
+
+junop1 7 has not run on a unit yet. What follows is junop1 6, which differs from 7 only on the JUNO-60 side at full resonance.
 
 The author's own OP-1 Field, from 2026-12-02 00:05, with this file byte for byte (installed through open-field's door and read back), on base 50 and then base 53, with about 35 other packs:
 

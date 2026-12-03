@@ -10,12 +10,12 @@ junop1 is a pack for [open-field](https://github.com/LaP0573/open-field), on an 
 | ![VCF: hpf, env, lfo and kybd](shots/junop1-vcf.png) | ![ENV: a, d, s and r](shots/junop1-env.png) |
 | ![LFO: rate, delay, wave and trig](shots/junop1-lfo.png) | ![MAIN with shift: sub, hpf, rate and PATCH, on 106 1-1 brass](shots/junop1-patch.png) |
 
-These are the unit's screen with junop1 6 on it, taken in an emulator that runs the unit's own firmware (OS 1.7.3).
+These are the unit's screen with junop1 6 on it (the page is the same in 7), taken in an emulator that runs the unit's own firmware (OS 1.7.3).
 
 ## What it is
 
 - **A Juno voice.** A saw and a pulse from one oscillator, the pulse's width by hand, by the LFO or by the envelope; a sub square an octave down; noise. The 106 mixes them as the 106 does; the 60 as the 60 does.
-- **The filter.** A 4-pole low-pass with resonance (on the 106 side it self-oscillates at the top; see Known gaps for the 60 side), key follow, the envelope (either way up) and the LFO on its cutoff. Before it, the 106's high-pass section (its bass boost at 0) or the 60's simpler high-pass.
+- **The filter.** A 4-pole low-pass with resonance (it self-oscillates at the top, on both sides), key follow, the envelope (either way up) and the LFO on its cutoff. Before it, the 106's high-pass section (its bass boost at 0) or the 60's simpler high-pass.
 - **One envelope, as on a Juno.** One ADSR drives the filter and the VCA, with the Juno's own curves. The VCA follows the envelope or is a gate.
 - **One LFO for every voice,** with its delayed fade-in and seven waves (tri, sqr, saw, ramp, sine, rand, rand2), free or started with each note.
 - **Fitted to a JU-06A.** The cutoff's law, the envelope's times, the LFO's rates, the pulse width, the levels and the mix of each side were measured on a JU-06A and the tables were made from those measurements. Against the JU-06A's own recordings, held notes come within about 1.5 to 4 dB of spectral distance (brass 1.7, PWM stringer 2.6, strings 3.4, choir 4.2 on the 106 side; 1982 PWM Chorus 1.5, Mellow Piano 1.8, Strings 2 2.7, Piano 1 3.5 on the 60 side).
@@ -67,7 +67,7 @@ Delete `packs/junop1.pack` in disk mode (or untick it on the install page). Noth
 
 ## What was tried
 
-- **On a unit:** the author's own OP-1 Field, with base 50 and then 53 and about 35 other packs. junop1 6 (this file, byte for byte) has run there since 2026-12-02 and has been played by ear. One measured session: 22 minutes of chords with long releases through chroma and BEIGNET, 5.1 million renders: no switch-off, no fault, no exception. The tails were clean under heavy compression.
+- **On a unit:** the author's own OP-1 Field, with base 50 and then 53 and about 35 other packs. junop1 6 has run there since 2026-12-02 and has been played by ear. **junop1 7 (this file) has not run on a unit yet:** it changes only the JUNO-60 side at full resonance (its filter now self-oscillates there as the JU-06A's does, so 60 8-8 1982 Synth Drum and 60 8-6 1982 Space 3 play), and was tried in the emulator and on a computer. Of junop1 6 on the unit, one measured session: 22 minutes of chords with long releases through chroma and BEIGNET, 5.1 million renders: no switch-off, no fault, no exception. The tails were clean under heavy compression.
 - **In an emulator** of the unit (the author's [op1emu](https://github.com/atticusmas/op1emu), running the unit's own firmware), with `junop1.pack` itself and the author's set of packs: the page and every section, PATCH both ways, the 22 sounds, a sound saved and loaded back, restarts, TE's unison and glide, the A/B against the JU-06A's recordings, and soaks of 30 minutes on the unit's timing (seeded chords of 1 to 6 notes, PATCH sweeps, the sections and their knobs, other engines and the drum between). `QA.md` has the details.
 - **On a computer:** the voice through the very code the pack runs, bit for bit against the unit's compiler in a Blackfin simulator, under the sanitizers on all 128 patches.
 
@@ -75,7 +75,7 @@ Delete `packs/junop1.pack` in disk mode (or untick it on the install page). Noth
 
 - **SOLO's return to a held note** (the JU-06A's mono key priority) is not measured yet; junop1 plays the unit's own mono and legato.
 - **80s JU Lead** (106 6-2) is not matched yet: on the JU-06A it plays in UNISON with its delay on, and its upper harmonics are stronger than junop1's.
-- **The JUNO-60 side's filter does not self-oscillate.** At full resonance the JU-06A's 60 side whistles on its own; junop1's 60 side stops just short of it. Two patches play from that whistle alone, with no oscillator: **60 8-8 1982 Synth Drum** is silent (a faint click) and **60 8-6 1982 Space 3** is nearly so. The 106 side self-oscillates. A later version will fix the 60 side.
+- **Faint aliasing on the highest notes.** The filter's drive runs at 44.1 kHz, so a note in the top octaves folds a few of its harmonics back down as faint tones that are not part of the note, 40 to 48 dB under it (on C8: 2,240, 6,426 and 10,612 Hz). The author could not hear them; running the filter at twice the rate would remove them at about 5,000 more cycles a voice.
 - **The shipped sounds carry no effect.** A sound a pack writes cannot name a pack's effect, so JUNEAUX is not on them: add it on T3 and save.
 - **The help screen** shows the help of the unit's own engine junop1 rides on, not junop1's.
 - **The CPU on the unit:** junop1 declares 40,000 cycles a voice, the most an engine may declare. In the measured 22 minutes of chords, 0.013 % of its renders went over that (most of them up to about 52,000; one, once, 104,000). The base switches an engine off when eight renders in a second pass twice its declaration, or one passes 120,000 cycles; that never happened. A later version should bring the peak down.
@@ -86,7 +86,7 @@ The JU-06A's 128 factory patches, Roland's, with their names, as other Juno emul
 
 ## Size
 
-About 84 KB on the disk (`junop1.pack`, 83,737 bytes). 67,880 bytes of pack room (body 61,080 + lists 6,800) and 3,800 bytes of zeroed data. No working memory. The page's picture (15,761 bytes) waits behind the lists until the page is made.
+About 84 KB on the disk (`junop1.pack`, 83,717 bytes). 67,860 bytes of pack room (body 61,060 + lists 6,800) and 3,800 bytes of zeroed data. No working memory. The page's picture (15,761 bytes) waits behind the lists until the page is made.
 
 ## What it reads and writes of the firmware
 

@@ -24,7 +24,7 @@ op1f_card_junop1_level:
 .global op1f_card_junop1
 .type op1f_card_junop1, STT_OBJECT
 op1f_card_junop1:
-    .long 0x44524143, 64, 10, 6
+    .long 0x44524143, 64, 10, 7
     .ascii "junop1"
     .fill 10, 1, 0
     .long junop1_frame

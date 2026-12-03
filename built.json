@@ -2,8 +2,8 @@
  "about": "The size and SHA-256 junop1.pack must have. build.py holds each build to them; build.py --update writes them anew.",
  "files": {
   "junop1.pack": {
-   "bytes": 83737,
-   "sha256": "4307084f61947d3bce580e94fb3d642364f7488c7439fb208e81733200cca671"
+   "bytes": 83717,
+   "sha256": "f233609c6c41bd56d86175289d574de7b6e134bd2d1b76dbaaf93b74d4beb61b"
   }
  }
 }
