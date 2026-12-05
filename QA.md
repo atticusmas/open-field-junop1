@@ -46,9 +46,9 @@ All runs with the author's set of packs (38 files on base 53 for the runs below,
 
 ## On a unit
 
-junop1 7 has not run on a unit yet. What follows is junop1 6, which differs from 7 only on the JUNO-60 side at full resonance.
+junop1 7 runs on the author's unit and plays and sounds right. The measured session below is of junop1 6, which differs from 7 only on the JUNO-60 side at full resonance.
 
-The author's own OP-1 Field, from 2026-12-02 00:05, with this file byte for byte (installed through open-field's door and read back), on base 50 and then base 53, with about 35 other packs:
+The author's own OP-1 Field, from 2026-12-02 00:05, with junop1 6 byte for byte (installed through open-field's door and read back), on base 50 and then base 53, with about 35 other packs:
 
 - played by ear since then;
 - one measured session of 22 minutes (chords struck short or held 3 s, each with 9 s of release; patch 106 1-1 brass; chroma on the sound, BEIGNET twice on the master): 5,117,441 renders, mean 5,910 cycles, 653 over the declared 40,000 (0.013 %) in 176 of 288 periods, the period's most usually 47 to 52 k, one render of 104,391 once. No engine switched off, nothing handed off, no exception, assert or fault. The sound, captured from the unit's USB audio: the tails clean under +40 dB of compression.
